@@ -25,7 +25,7 @@ export function Reveal({ children, as, type = "up", delay = 0, className }: {
         if (inner) tl.to(inner, { scale: 1, duration: 1.8, ease: "power2.out" }, 0);
       } else {
         gsap.fromTo(el, { y: 36, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 1, delay, ease: "power3.out",
+          y: 0, opacity: 1, duration: 1, delay, ease: "power3.out", clearProps: "transform,opacity",
           scrollTrigger: { trigger: el, start: "top 90%", once: true },
         });
       }

@@ -73,8 +73,8 @@ export const contact = {
   email: "aocuoijolie393@gmail.com",
   facebook: "https://www.facebook.com/aocuoijolie/",
   messenger: "https://m.me/aocuoijolie",
-  mapUrl: "https://www.bing.com/maps/search?q=11.543668634764%2C+107.80478476642&cp=11.543669%7E107.804787&lvl=16&style=r",
-  mapEmbed: "https://www.bing.com/maps/embed?h=420&w=700&cp=11.543669~107.804787&lvl=16&typ=d&sty=r&src=SHELL&pp=11.543669~107.804787&FORM=MBEDV8",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=11.543669,107.804787",
+  mapEmbed: "https://maps.google.com/maps?q=11.543669,107.804787&z=17&hl=vi&output=embed",
 };
 
 const order = <T,>(a: readonly T[], idx: number[]) => idx.map((i) => a[i]);

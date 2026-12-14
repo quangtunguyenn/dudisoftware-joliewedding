@@ -29,12 +29,12 @@ export function Footer() {
         </Reveal>
 
         <div>
-          <Reveal type="img" className="relative aspect-[4/3] w-full overflow-hidden border border-cream/20 md:aspect-auto md:h-[calc(100%-2.5rem)] md:min-h-[360px]">
+          <Reveal className="relative aspect-[4/3] w-full overflow-hidden border border-cream/20 md:aspect-auto md:h-[calc(100%-2.5rem)] md:min-h-[360px]">
             <iframe
               title="Bản đồ Jolie Wedding Studio – 803 Trần Phú, Bảo Lộc"
               src={contact.mapEmbed}
-              loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full border-0 [filter:saturate(.7)_sepia(.15)]"
+              referrerPolicy="no-referrer-when-downgrade" style={{ width: "100%", minWidth: "100%", height: "100%" }}
+              className="pointer-events-none absolute inset-0 h-full w-full border-0 [filter:saturate(.8)_sepia(.12)] md:pointer-events-auto"
             />
           </Reveal>
           <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-[0.22em] text-gold underline-offset-8 hover:underline">
