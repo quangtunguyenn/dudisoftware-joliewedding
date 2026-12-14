@@ -22,7 +22,7 @@
   --font-sans: var(--font-bevn), Inter, system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   background: var(--cream);
   color: color-mix(in srgb, var(--ink) 85%, transparent);
