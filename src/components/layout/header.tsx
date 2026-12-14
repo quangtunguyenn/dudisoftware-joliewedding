@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { nav } from "@/config/content";
 import { Wordmark } from "@/components/ui/wordmark";
 import { cn } from "@/lib/utils";
@@ -8,10 +8,19 @@ export function Header() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [hidden, setHidden] = useState(false);   // chỉ áp dụng cho giao diện mobile/tablet (< lg)
+  const lastY = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
-      setSolid(window.scrollY > 80);
+      const y = window.scrollY;
+      setSolid(y > 80);
+      // Mobile: cuộn xuống thì ẩn thanh nav, cuộn lên thì hiện lại; luôn hiện khi ở đầu trang.
+      const dy = y - lastY.current;
+      if (y <= 80) setHidden(false);
+      else if (dy > 6) setHidden(true);
+      else if (dy < -6) setHidden(false);
+      if (Math.abs(dy) > 6 || y <= 80) lastY.current = y;
       const h = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(h > 0 ? window.scrollY / h : 0);
     };
@@ -37,7 +46,7 @@ export function Header() {
       <div className="fixed left-0 top-0 z-[70] h-px w-full bg-transparent" style={{ top: "env(safe-area-inset-top)" }}>
         <div className="h-full origin-left bg-gold" style={{ transform: `scaleX(${progress})` }} />
       </div>
-      <header className={cn("fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-500", solid && "bg-cream/85 backdrop-blur-md shadow-[0_8px_30px_-18px_rgba(58,46,38,.35)]")}>
+      <header className={cn("fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-500 ease-[cubic-bezier(.32,.72,0,1)]", hidden && !open && "max-lg:-translate-y-full", solid && "bg-cream/85 backdrop-blur-md shadow-[0_8px_30px_-18px_rgba(58,46,38,.35)]")}>
         <div className={cn("mx-auto grid max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-4 transition-[padding] duration-500 sm:px-6 md:px-10", solid ? "py-3" : "py-5")}>
           <nav aria-label="Điều hướng chính" className="hidden gap-7 lg:flex">
             {nav.slice(0, 3).map((n) => (
