@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Hộp chọn tuỳ biến: font, màu và hiệu ứng đồng bộ với trang (thay cho <select> mặc định của trình duyệt). */
-export function Select({ name, label, options, placeholder = "Chọn dịch vụ bạn quan tâm" }: { name: string; label: string; options: string[]; placeholder?: string }) {
+export function Select({ name, label, options, placeholder = "Chọn dịch vụ" }: { name: string; label: string; options: string[]; placeholder?: string }) {
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
   const [hi, setHi] = useState(0);
@@ -30,9 +30,9 @@ export function Select({ name, label, options, placeholder = "Chọn dịch vụ
       <input type="hidden" name={name} value={value} />
       <button type="button" id={`${id}-btn`} aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`} aria-label={label}
         onClick={() => setOpen((o) => !o)}
-        className={cn("flex w-full items-center justify-between border-b border-cream/25 py-3 text-left font-sans text-[17px] font-light transition-colors", value ? "text-cream" : "text-cream/60", open && "border-gold")}>
-        <span>{value || placeholder}</span>
-        <svg width="14" height="14" viewBox="0 0 14 14" className={cn("text-gold transition-transform duration-300", open && "rotate-180")} aria-hidden><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
+        className={cn("flex w-full items-center justify-between gap-4 border-b border-cream/25 py-3 text-left font-sans text-[17px] font-light transition-colors", value ? "text-cream" : "text-cream/60", open && "border-gold")}>
+        <span className="min-w-0 truncate">{value || placeholder}</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" className={cn("shrink-0 text-gold transition-transform duration-300", open && "rotate-180")} aria-hidden><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
       </button>
       <ul id={`${id}-list`} role="listbox" aria-labelledby={`${id}-btn`}
         className={cn("absolute left-0 right-0 top-full z-20 mt-2 origin-top border border-cream/15 bg-[#342a23] py-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,.6)] transition-all duration-300", open ? "visible scale-y-100 opacity-100" : "invisible scale-y-90 opacity-0")}>

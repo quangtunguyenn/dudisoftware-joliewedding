@@ -18,7 +18,7 @@ export function usePinnedSteps(ref: RefObject<HTMLElement | null>, count: number
     const el = ref.current;
     if (!el) return;
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 768px)", () => {
+    mm.add("(min-width: 1024px)", () => {
       let cur = -1;
       st.current = ScrollTrigger.create({
         trigger: el, pin: true, start: "top top", end: () => `+=${Math.round(window.innerHeight * (vhPerStep / 100) * count)}`,

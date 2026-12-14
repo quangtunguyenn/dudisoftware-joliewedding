@@ -24,7 +24,7 @@ export function SplitHeading({ parts, className, light }: { parts: Part[]; class
   }, []);
 
   return (
-    <h2 ref={ref} className={cn(light && "!text-cream", className)}>
+    <h2 ref={ref} className={cn("text-balance", light && "!text-cream", className)}>
       {parts.map((p, pi) =>
         p.t.split(/(\s+)/).map((w, wi) =>
           /^\s+$/.test(w) || w === "" ? w :

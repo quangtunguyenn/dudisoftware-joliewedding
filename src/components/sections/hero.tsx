@@ -78,7 +78,7 @@ export function Hero() {
       </div>
 
       {/* tấm phủ giúp tên thương hiệu luôn rõ nét */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_50%,rgba(250,247,242,.92),rgba(250,247,242,.55)_60%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(95%_58%_at_50%_50%,rgba(250,247,242,.95),rgba(250,247,242,.8)_60%,rgba(250,247,242,.4)_100%)] md:bg-[radial-gradient(55%_45%_at_50%_50%,rgba(250,247,242,.92),rgba(250,247,242,.55)_60%,transparent_100%)]" />
 
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
         <h1 className="sr-only">Jolie Wedding Studio – ảnh cưới và váy cưới tại Bảo Lộc</h1>

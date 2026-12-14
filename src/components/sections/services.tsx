@@ -14,16 +14,16 @@ export function Services() {
   const choose = (i: number) => { if (!goTo(i)) setActive(i); };
 
   return (
-    <section ref={root} id="dich-vu" className="relative bg-cream py-24 md:flex md:min-h-svh md:flex-col md:justify-center md:py-10">
+    <section ref={root} id="dich-vu" className="relative bg-cream py-24 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-10">
       <div className="mx-auto w-full max-w-[1300px] px-6 md:px-10">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow">Dịch vụ</p>
-          <SplitHeading className="mt-4 md:!text-[clamp(2.2rem,3.8vw,3.4rem)]" parts={[{ t: "Mọi điều cho ngày " }, { t: "trọn vẹn", em: true }, { t: " của bạn" }]} />
+          <SplitHeading className="mt-4 lg:!text-[clamp(2.2rem,3.8vw,3.4rem)]" parts={[{ t: "Mọi điều cho ngày " }, { t: "trọn vẹn", em: true }, { t: " của bạn" }]} />
         </Reveal>
 
         {/* Desktop: cuộn chuột để chuyển dịch vụ, ảnh đổi theo */}
-        <div className="mt-10 hidden items-center gap-16 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          <div className="frame relative mx-auto aspect-[4/5] h-[60vh] max-h-[600px] w-auto justify-self-center">
+        <div className="mt-10 hidden items-center gap-16 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          <div className="frame relative mx-auto aspect-[4/5] w-[min(100%,calc(60vh*0.8))] max-w-[480px] justify-self-center">
             {services.map((s, i) => (
               <div key={s.no} className={cn("absolute inset-0 transition-all duration-[900ms] ease-[cubic-bezier(.65,0,.35,1)]", i === active ? "opacity-100 [clip-path:inset(0)]" : "opacity-0 [clip-path:inset(8%_0_0_0)]")}>
                 <Photo img={s.img} sizes="40vw" />
@@ -46,7 +46,7 @@ export function Services() {
                       <div className="pb-6 pl-16">
                         <p className="max-w-lg text-[16px]">{s.text}</p>
                         <ul className="mt-3 space-y-1.5 text-[14.5px]">
-                          {s.points.map((p) => <li key={p} className="flex gap-3"><i className="mt-[0.75em] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden />{p}</li>)}
+                          {s.points.map((p) => <li key={p}>{p}</li>)}
                         </ul>
                         <a href="#lien-he" className="mt-4 inline-block text-[11.5px] font-medium uppercase tracking-[0.22em] text-brown underline-offset-8 hover:text-gold hover:underline">Nhận tư vấn</a>
                       </div>
@@ -59,7 +59,7 @@ export function Services() {
         </div>
 
         {/* Mobile: thẻ xếp dọc */}
-        <div className="mt-14 space-y-14 md:hidden">
+        <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-x-10 lg:hidden">
           {services.map((s) => (
             <Reveal key={s.no}>
               <div className="aspect-[4/3] w-full"><Photo img={s.img} sizes="100vw" /></div>
@@ -67,7 +67,7 @@ export function Services() {
               <h3 className="text-4xl">{s.title}</h3>
               <p className="mt-3">{s.text}</p>
               <ul className="mt-4 space-y-2 text-[15px]">
-                {s.points.map((p) => <li key={p} className="flex gap-3"><i className="mt-[0.75em] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" aria-hidden />{p}</li>)}
+                {s.points.map((p) => <li key={p}>{p}</li>)}
               </ul>
             </Reveal>
           ))}

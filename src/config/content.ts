@@ -103,7 +103,7 @@ export const ecosystem = {
   title: "Hệ sinh thái Jolie",
   items: [
     { no: "01", name: "Jolie Baby", desc: "Ảnh em bé", text: "Lưu giữ những ngày đầu đời nhỏ xíu và trong trẻo của con.", img: { src: "/images/jolie-baby.jpg", alt: "Jolie Baby", tone: 1 } as Img },
-    { no: "02", name: "Jolie Wedding Studio", desc: "Ảnh cưới & váy cưới", text: "Ảnh cưới, váy cưới, makeup và quay phim cho ngày trọng đại của bạn.", img: { src: "/images/jolie-wedding.jpg", alt: "Jolie Wedding Studio", tone: 0 } as Img, current: true },
+    { no: "02", name: "Jolie Wedding Studio", desc: "Ảnh cưới & váy cưới", text: "Ảnh cưới, váy cưới, makeup và quay phim cho ngày trọng đại của bạn.", img: { src: "/images/jolie-wedding.jpg", alt: "Jolie Wedding Studio", tone: 0 } as Img },
     { no: "03", name: "Jolie Family", desc: "Ảnh gia đình", text: "Những khoảnh khắc đoàn tụ ấm áp của cả nhà trong một bộ ảnh.", img: { src: "/images/jolie-family.jpg", alt: "Jolie Family", tone: 4 } as Img },
   ],
 };
