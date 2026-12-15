@@ -12,11 +12,11 @@ const tones = [
   "linear-gradient(180deg,#f1e8dc 0%,#d3c1aa 55%,#aa927a 100%)",
 ];
 
-export function Photo({ img, className, sizes = "50vw", priority }: { img: Img; className?: string; sizes?: string; priority?: boolean }) {
+export function Photo({ img, className, imgClassName, sizes = "50vw", priority }: { img: Img; className?: string; imgClassName?: string; sizes?: string; priority?: boolean }) {
   return (
     <div className={cn("relative h-full w-full overflow-hidden", className)} role="img" aria-label={img.alt}>
       {img.src ? (
-        <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} className={cn("object-cover", imgClassName)} />
       ) : (
         <div className="absolute inset-0" style={{ background: tones[img.tone] }}>
           <div className="absolute inset-0 opacity-60" style={{ background: "radial-gradient(60% 45% at 50% 38%, rgba(255,255,255,.45), transparent 70%)" }} />

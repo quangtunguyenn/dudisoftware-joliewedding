@@ -40,11 +40,11 @@ export const services: Service[] = [
     points: ["Một đầu mối tư vấn duy nhất", "Gói chụp linh hoạt theo ngân sách", "Lịch trình rõ ràng từ đầu đến cuối"], img: { src: "/images/photo-24.jpg", alt: "Cô dâu bên xe cổ", tone: 0 } },
 ];
 
-export const process = [
-  { t: "Tư vấn", d: "Lắng nghe mong muốn và gợi ý gói phù hợp." },
-  { t: "Chọn concept", d: "Thống nhất phong cách, trang phục và lịch chụp." },
-  { t: "Thực hiện", d: "Makeup, thử váy và chụp hình thoải mái." },
-  { t: "Nhận sản phẩm", d: "Ảnh, album và phim cưới bàn giao đúng hẹn." },
+export const process: { t: string; d: string; w: number; h: number; img: Img }[] = [
+  { t: "Tư vấn", d: "Lắng nghe mong muốn và gợi ý gói phù hợp.", w: 2048, h: 1434, img: { src: "/images/tu-van.jpg", alt: "Tư vấn gói chụp", tone: 0 } },
+  { t: "Chọn concept", d: "Thống nhất phong cách, trang phục và lịch chụp.", w: 1463, h: 2048, img: { src: "/images/concept.jpg", alt: "Chọn concept", tone: 0 } },
+  { t: "Thực hiện", d: "Makeup, thử váy và chụp hình thoải mái.", w: 2048, h: 1434, img: { src: "/images/thuc-hien.jpg", alt: "Buổi chụp", tone: 0 } },
+  { t: "Nhận sản phẩm", d: "Ảnh, album và phim cưới bàn giao đúng hẹn.", w: 2048, h: 1366, img: { src: "/images/ban-giao.jpg", alt: "Nhận sản phẩm", tone: 0 } },
 ];
 
 

@@ -72,7 +72,7 @@ export function Couples() {
             </div>
 
             <div className="order-1 md:order-2">
-              <div className="flex flex-col gap-3 sm:flex-row md:gap-4">
+              <div className="flex flex-col gap-3 sm:flex-row md:gap-4 lg:justify-center">
                 <div className="frame relative aspect-[4/5] w-full overflow-hidden bg-beige sm:min-w-0 sm:flex-1 lg:h-[56vh] lg:max-h-[560px] lg:w-auto lg:flex-none lg:aspect-[4/5]">
                   {couple.photos.map((src, i) => (
                     <div key={`${c}-${src}`} className={cn("absolute inset-0 transition-all duration-[1400ms] ease-[cubic-bezier(.65,0,.35,1)]", i === p ? "opacity-100 [clip-path:inset(0)]" : "opacity-0 [clip-path:inset(0_0_0_100%)]")}>
@@ -82,14 +82,14 @@ export function Couples() {
                     </div>
                   ))}
                 </div>
-                <div className="grid grid-cols-3 gap-3 sm:w-[26%] sm:shrink-0 sm:grid-cols-1 sm:grid-rows-3 lg:flex-1 lg:w-auto md:gap-4" aria-label="Ảnh khác của cặp đôi">
+                <div className="grid grid-cols-3 gap-3 sm:w-[26%] sm:shrink-0 sm:grid-cols-1 sm:grid-rows-3 lg:w-[clamp(120px,11vw,160px)] lg:flex-none md:gap-4" aria-label="Ảnh khác của cặp đôi">
                   {[1, 2, 3].map((k) => {
                     const idx = (p + k) % couple.photos.length;
                     return (
                       <button key={`${c}-${idx}`} onClick={() => setP(idx)} aria-label={`Xem ảnh ${idx + 1}`}
-                        className="group relative aspect-square overflow-hidden bg-beige sm:aspect-auto animate-[thumbIn_.9s_cubic-bezier(.16,1,.3,1)_both]" style={{ animationDelay: `${k * 0.09}s` }}>
+                        className="group relative aspect-[4/5] overflow-hidden bg-beige sm:aspect-auto sm:min-h-0 animate-[thumbIn_.9s_cubic-bezier(.16,1,.3,1)_both]" style={{ animationDelay: `${k * 0.09}s` }}>
                         <div className="h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-110">
-                          <Photo img={{ src: couple.photos[idx], alt: `${couple.name} – ảnh ${idx + 1}`, tone: 0 }} sizes="(max-width:640px) 34vw, 20vw" />
+                          <Photo img={{ src: couple.photos[idx], alt: `${couple.name} – ảnh ${idx + 1}`, tone: 0 }} sizes="(max-width:640px) 34vw, 12vw" imgClassName="object-top" />
                         </div>
                       </button>
                     );

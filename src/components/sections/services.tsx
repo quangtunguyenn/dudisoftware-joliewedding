@@ -62,7 +62,7 @@ export function Services() {
         <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-x-10 lg:hidden">
           {services.map((s) => (
             <Reveal key={s.no}>
-              <div className="aspect-[4/3] w-full"><Photo img={s.img} sizes="100vw" /></div>
+              <div className="aspect-[4/5] w-full"><Photo img={s.img} sizes="(min-width:768px) 50vw, 100vw" imgClassName="object-top" /></div>
               <p className="mt-5 font-display text-xl text-gold">{s.no}</p>
               <h3 className="text-4xl">{s.title}</h3>
               <p className="mt-3">{s.text}</p>
